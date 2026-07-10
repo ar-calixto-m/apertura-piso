@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- saved from url=(0047)file:///C:/Users/PROFILE/Downloads/index_6.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Apertura Piso</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -59,8 +59,8 @@ body{background:#0f0a04;color:#f5ede0;font-family:sans-serif;min-height:100vh}
     <div id="alist"></div>
   </div>
 
-  <div id="items"></div>
-  <div id="sarea"></div>
+  <div id="items"><div class="item" id="item-0"><div class="item-num">Pregunta 1 de 5</div><div class="item-txt">¿Hay Pan de Hamburguesa?</div><div class="btn-row" id="btns-0"><button class="opt-btn" data-opt="arranque">Solo para arrancar</button><button class="opt-btn" data-opt="turno">Para todo el turno</button><button class="opt-btn" data-opt="dias">Para mas de 3 dias</button><button class="opt-btn" data-opt="urgente">No — Urgente comprar/hacer</button></div></div><div class="item" id="item-1"><div class="item-num">Pregunta 2 de 5</div><div class="item-txt">¿Hay tortilla Burrera?</div><div class="btn-row" id="btns-1"><button class="opt-btn" data-opt="arranque">Solo para arrancar</button><button class="opt-btn" data-opt="turno">Para todo el turno</button><button class="opt-btn" data-opt="dias">Para mas de 3 dias</button><button class="opt-btn" data-opt="urgente">No — Urgente comprar/hacer</button></div></div><div class="item" id="item-2"><div class="item-num">Pregunta 3 de 5</div><div class="item-txt">¿Hay Cilantro?</div><div class="btn-row" id="btns-2"><button class="opt-btn" data-opt="arranque">Solo para arrancar</button><button class="opt-btn" data-opt="turno">Para todo el turno</button><button class="opt-btn" data-opt="dias">Para mas de 3 dias</button><button class="opt-btn" data-opt="urgente">No — Urgente comprar/hacer</button></div></div><div class="item" id="item-3"><div class="item-num">Pregunta 4 de 5</div><div class="item-txt">¿Hay Totopos?</div><div class="btn-row" id="btns-3"><button class="opt-btn" data-opt="arranque">Solo para arrancar</button><button class="opt-btn" data-opt="turno">Para todo el turno</button><button class="opt-btn" data-opt="dias">Para mas de 3 dias</button><button class="opt-btn" data-opt="urgente">No — Urgente comprar/hacer</button></div></div><div class="item" id="item-4"><div class="item-num">Pregunta 5 de 5</div><div class="item-txt">¿Hay Salsa de Mesa?</div><div class="btn-row" id="btns-4"><button class="opt-btn" data-opt="arranque">Solo para arrancar</button><button class="opt-btn" data-opt="turno">Para todo el turno</button><button class="opt-btn" data-opt="dias">Para mas de 3 dias</button><button class="opt-btn" data-opt="urgente">No — Urgente comprar/hacer</button></div></div></div>
+  <div id="sarea"><div class="status-bar">0 de 5 verificados</div><button class="sub-btn" style="background:linear-gradient(135deg,#7c4f1a,#c9a96e)" onclick="confirmar()">Guardar Avance (0/5)</button></div>
 </div>
 
 <script>
@@ -91,7 +91,7 @@ async function enviarAlerta(itemTxt, sup) {
     "\n🕐 " + new Date().toLocaleTimeString("es-MX") +
     "\n\n⚡ ACCION URGENTE: comprar/hacer cuanto antes";
   try {
-    var res = await fetch("/.netlify/functions/send-whatsapp", {
+    var res = await fetch("/.netlify/functions/enviar-whatsapp", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ to: ENCARGADO, message: msg })
@@ -210,5 +210,6 @@ function build() {
 
 build();
 </script>
-</body>
-</html>
+
+
+</body></html>
